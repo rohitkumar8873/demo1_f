@@ -1,0 +1,8 @@
+resources:
+  jobs:
+    dataflow_refresh:
+      name: "dataflow_medallion_demo1 refresh"
+      tasks:
+        - task_key: "refresh_pipeline"
+          pipeline_task:
+            pipeline_id: "${resources.pipelines.dataflow_pipeline.id}"

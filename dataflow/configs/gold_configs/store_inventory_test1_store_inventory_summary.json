@@ -1,0 +1,30 @@
+{
+  "config": {
+    "base": "store_inventory_test1",
+    "custom_sql": null,
+    "filter": null,
+    "group_by": [
+      "store_city",
+      "category"
+    ],
+    "join": null,
+    "measures": [
+      {
+        "column": "stock_qty",
+        "func": "sum",
+        "name": "total_stock_qty"
+      },
+      {
+        "column": "unit_cost_inr",
+        "func": "avg",
+        "name": "avg_unit_cost_inr"
+      }
+    ],
+    "sql": "SELECT b.`store_city` AS `store_city`, b.`category` AS `category`, sum(b.`stock_qty`) AS `total_stock_qty`, avg(b.`unit_cost_inr`) AS `avg_unit_cost_inr` FROM `demo1`.`silver`.`store_inventory_test1` AS b GROUP BY b.`store_city`, b.`category`"
+  },
+  "created_at": "2026-12-16 11:42:26.087526+00:00",
+  "enabled": true,
+  "gold_name": "store_inventory_test1_store_inventory_summary",
+  "target_table": "demo1.gold.store_inventory_test1_store_inventory_summary",
+  "updated_at": "2026-12-16 11:44:06.321259+00:00"
+}

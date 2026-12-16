@@ -1,0 +1,36 @@
+{
+  "charts": [
+    {
+      "agg": "sum",
+      "dimension": "store_city",
+      "limit": 10,
+      "metric": "total_stock_qty",
+      "sort": "value_desc",
+      "table": "store_inventory_test1_store_inventory_summary",
+      "title": "Total Stock Quantity by City and Category",
+      "type": "line"
+    },
+    {
+      "agg": "avg",
+      "dimension": "category",
+      "limit": 20,
+      "metric": "avg_unit_cost_inr",
+      "sort": "dimension",
+      "table": "store_inventory_test1_store_inventory_summary",
+      "title": "Average Unit Cost by Category",
+      "type": "bar"
+    },
+    {
+      "agg": "sum",
+      "dimension": null,
+      "limit": 20,
+      "metric": "total_stock_qty",
+      "sort": "dimension",
+      "table": "store_inventory_test1_store_inventory_summary",
+      "title": "Total Stock Quantity Across All Categories",
+      "type": "kpi"
+    }
+  ],
+  "dashboard_name": "store_inventory_test1_store_inventory_summary",
+  "updated_at": "2026-12-16 11:46:35.229817+00:00"
+}

@@ -1,0 +1,10 @@
+bundle:
+  name: "dataflow_demo1"
+include:
+  - "resources/*.yml"
+targets:
+  dev:
+    mode: "development"
+    default: true
+    workspace:
+      host: "https://dbc-42992df7-263b.cloud.databricks.com"

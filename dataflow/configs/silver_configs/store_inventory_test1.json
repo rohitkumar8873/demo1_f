@@ -1,0 +1,140 @@
+{
+  "bronze_table": "demo1.bronze.store_inventory_test1",
+  "config": {
+    "columns": [
+      {
+        "case": null,
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "store_id",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": "upper",
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "store_city",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "sku",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": "int",
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "stock_qty",
+        "rename_to": null,
+        "trim": false,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": "decimal(18,2)",
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "unit_cost_inr",
+        "rename_to": null,
+        "trim": false,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": "int",
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "reorder_level",
+        "rename_to": null,
+        "trim": false,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": "date",
+        "date_formats": [
+          "yyyy-MM-dd"
+        ],
+        "drop": false,
+        "fill_null": null,
+        "name": "last_restock_date",
+        "rename_to": null,
+        "trim": false,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "supplier",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      }
+    ],
+    "custom_sql": null,
+    "custom_sql_template": null,
+    "derived_columns": [],
+    "derived_exprs": [],
+    "expectations": [
+      {
+        "action": "warn",
+        "condition": "stock_qty >= 0",
+        "name": "valid_stock_qty"
+      },
+      {
+        "action": "warn",
+        "condition": "unit_cost_inr > 0",
+        "name": "valid_unit_cost"
+      }
+    ],
+    "primary_keys": [
+      "store_id",
+      "sku"
+    ],
+    "row_filter": null,
+    "select_exprs": [
+      "trim(`store_id`) AS `store_id`",
+      "upper(trim(`store_city`)) AS `store_city`",
+      "trim(`sku`) AS `sku`",
+      "`item_name`",
+      "`category`",
+      "try_cast(`stock_qty` AS int) AS `stock_qty`",
+      "try_cast(`unit_cost_inr` AS decimal(18,2)) AS `unit_cost_inr`",
+      "try_cast(`reorder_level` AS int) AS `reorder_level`",
+      "coalesce(try_to_date(`last_restock_date`, 'yyyy-MM-dd')) AS `last_restock_date`",
+      "trim(`supplier`) AS `supplier`",
+      "`_rescued_data`",
+      "`_source_file`",
+      "`_file_modified_at`",
+      "`_ingested_at`"
+    ]
+  },
+  "created_at": "2026-12-16 11:41:07.987101+00:00",
+  "enabled": true,
+  "quarantine_table": "demo1.silver.store_inventory_test1_quarantine",
+  "source_name": "store_inventory_test1",
+  "target_table": "demo1.silver.store_inventory_test1",
+  "updated_at": "2026-12-16 11:41:07.987101+00:00"
+}

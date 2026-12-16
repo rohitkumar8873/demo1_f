@@ -1,0 +1,159 @@
+{
+  "bronze_table": "demo1.bronze.company_data_ai",
+  "config": {
+    "columns": [
+      {
+        "case": null,
+        "cast": "int",
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "company_id",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "company_name",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "industry",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "city",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "country",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": "int",
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "founded_year",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": "int",
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "employee_count",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": "decimal(18,2)",
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "annual_revenue_in_inr_crore",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": "lower",
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "contact_email",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "company_status",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      }
+    ],
+    "custom_sql": null,
+    "custom_sql_template": null,
+    "derived_columns": [],
+    "derived_exprs": [],
+    "expectations": [
+      {
+        "action": "drop",
+        "condition": "company_id IS NOT NULL AND company_id > 0",
+        "name": "valid_company_id"
+      },
+      {
+        "action": "warn",
+        "condition": "contact_email RLIKE '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\\\.[a-zA-Z]{2,}$'",
+        "name": "valid_email"
+      }
+    ],
+    "primary_keys": [
+      "company_id"
+    ],
+    "row_filter": null,
+    "select_exprs": [
+      "try_cast(trim(`company_id`) AS int) AS `company_id`",
+      "trim(`company_name`) AS `company_name`",
+      "trim(`industry`) AS `industry`",
+      "trim(`city`) AS `city`",
+      "trim(`country`) AS `country`",
+      "try_cast(trim(`founded_year`) AS int) AS `founded_year`",
+      "try_cast(trim(`employee_count`) AS int) AS `employee_count`",
+      "try_cast(trim(`annual_revenue_in_inr_crore`) AS decimal(18,2)) AS `annual_revenue_in_inr_crore`",
+      "lower(trim(`contact_email`)) AS `contact_email`",
+      "trim(`company_status`) AS `company_status`",
+      "`_rescued_data`",
+      "`_source_file`",
+      "`_file_modified_at`",
+      "`_ingested_at`"
+    ]
+  },
+  "created_at": "2026-12-16 11:23:52.775839+00:00",
+  "enabled": true,
+  "quarantine_table": "demo1.silver.company_data_ai_quarantine",
+  "source_name": "company_data_ai",
+  "target_table": "demo1.silver.company_data_ai",
+  "updated_at": "2026-12-16 11:23:52.775839+00:00"
+}
